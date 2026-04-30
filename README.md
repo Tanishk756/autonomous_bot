@@ -197,32 +197,59 @@ map
 
 ## 📁 Project Structure
 autonomous_bot/
+
 ├── urdf/                              # Robot description (Xacro)
+
 │   ├── robot.urdf.xacro               # Top-level — includes everything
+
 │   ├── robot_core.xacro               # Chassis + wheels + caster
+
 │   ├── inertial_macros.xacro          # Reusable inertia macros
+
 │   ├── gazebo_control.xacro           # Gazebo materials + diff drive plugin
+
 │   └── lidar.xacro                    # Simulated LiDAR sensor
+
 ├── launch/
+
 │   ├── master.launch.py               # ⭐ One-command full demo
+
 │   ├── launch_sim.launch.py           # Gazebo + robot + world
+
 │   ├── rsp.launch.py                  # Robot state publisher only
+
 │   ├── display.launch.py              # RViz visualization (URDF)
+
 │   ├── online_async_launch.py         # SLAM (slam_toolbox)
+
 │   └── navigation_launch.py           # Nav2 only
+
 ├── config/
+
 │   ├── mapper_params_online_async.yaml   # SLAM parameters
+
 │   └── nav2_params.yaml                  # Nav2 parameters (AMCL, planner, controller, costmaps)
+
 ├── worlds/
+
 │   └── obstacles.world                # Custom Gazebo world (room + 3 obstacles)
+
 ├── maps/
+
 │   ├── my_map.pgm                     # Saved map (image)
+
 │   └── my_map.yaml                    # Saved map (metadata)
+
 ├── rviz/
+
 │   └── view_bot.rviz                  # RViz preset
+
 ├── CMakeLists.txt
+
 ├── package.xml
+
 └── README.md                          # You are here!
+
 
 ---
 
