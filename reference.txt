@@ -1,0 +1,18 @@
+# Full autonomous demo (one command)
+ros2 launch autonomous_bot master.launch.py
+
+# Just visualize robot in RViz
+ros2 launch autonomous_bot display.launch.py
+
+# Manual SLAM mapping (if you want to map a new world)
+ros2 launch autonomous_bot launch_sim.launch.py
+ros2 launch autonomous_bot online_async_launch.py
+rviz2
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
+
+# Save a new map
+ros2 run nav2_map_server map_saver_cli -f ~/autonomous_bot_ws/src/autonomous_bot/maps/my_map
+
+# Just drive the robot (no autonomy)
+ros2 launch autonomous_bot launch_sim.launch.py
+ros2 run teleop_twist_keyboard teleop_twist_keyboard
